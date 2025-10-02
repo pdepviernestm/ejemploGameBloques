@@ -1,0 +1,20 @@
+import wollok.game.*
+
+import example.*
+
+program PepitaGame {
+	game.title("Pepita")
+	game.height(10)
+	game.width(20)
+
+	game.addVisualCharacter(pepita)
+	
+	game.addVisual(manzana)
+	game.addVisual(inventado)
+
+	game.onCollideDo(pepita, {obstaculo=>obstaculo.mover()})
+	game.schedule(2000,{ pepita.bajar() })
+	game.onTick(5000, "bajando", { pepita.bajar() })
+	keyboard.enter().onPressDo({ pepita.bajar() })
+	game.start()
+}
